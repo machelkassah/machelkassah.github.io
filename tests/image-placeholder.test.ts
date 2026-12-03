@@ -5,7 +5,7 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import ImagePlaceholder from "../src/components/ImagePlaceholder.astro";
 
 describe("ImagePlaceholder", () => {
-  it("renders a dashed placeholder box with the guidance text when no real image exists", async () => {
+  it("uses neutral development-only messaging when no real image exists", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(ImagePlaceholder, {
       props: {
@@ -15,8 +15,9 @@ describe("ImagePlaceholder", () => {
         aspect: "16/9",
       },
     });
-    expect(result).toContain("Test guidance copy");
-    expect(result).toContain('aria-label="Test alt text"');
+    expect(result).not.toContain("Test guidance copy");
+    expect(result).toContain("Image unavailable in this preview");
+    expect(result).not.toContain('aria-label="Test alt text"');
     expect(result).toContain("aspect-ratio: 16/9");
   });
 

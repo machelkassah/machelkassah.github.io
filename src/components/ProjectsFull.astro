@@ -52,6 +52,8 @@ const ordered = [...projects].sort((a, b) => (b.flagship ? 1 : 0) - (a.flagship 
     direction: rtl;
   }
 
+  .project-block__media:empty { display: none; }
+
   .project-block--reverse > * {
     direction: ltr;
   }

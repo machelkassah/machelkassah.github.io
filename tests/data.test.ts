@@ -36,7 +36,7 @@ describe("site data", () => {
 describe("site images", () => {
   it("defines the hero portrait at its real photo's aspect ratio and path", () => {
     expect(heroImage.aspect).toBe("864/1184");
-    expect(heroImage.src).toBe("/images/hero-portrait.png");
+    expect(heroImage.src).toBe("/images/about-secondary.jpg");
   });
 
   it("defines the secondary About photo at its real photo's aspect ratio and path", () => {
@@ -64,22 +64,15 @@ describe("experience data", () => {
       "Sales & Customer Support Technician",
       "Teaching Assistant",
     ]);
-    expect(experience.map((e) => e.dates)).toEqual([
-      "2026 – Present",
-      "2025 – 2026",
-      "2021 – 2023",
-      "2018 – 2022",
-      "2014 – 2018",
-      "2012 – 2014",
-    ]);
+    expect(experience.every((e) => !("dates" in e))).toBe(true);
   });
 
   it("has the current role's 4 bullets verbatim", () => {
     expect(experience[0].bullets).toEqual([
-      "Monitor compliance across operational stations and track incident and risk reporting",
-      "Design and maintain internal reporting systems for management visibility",
-      "Analyze operational data to identify performance and process issues",
-      "Lead development of internal tools to replace manual tracking processes",
+      "Support compliance monitoring and operational risk reporting",
+      "Help improve reporting processes and management visibility",
+      "Analyze operational information to identify process issues",
+      "Contribute to practical tools that reduce manual work",
     ]);
   });
 
@@ -117,8 +110,9 @@ describe("skills data", () => {
 });
 
 describe("projects data", () => {
-  it("has all 5 projects", () => {
-    expect(projects).toHaveLength(5);
+  it("publishes only the independently shareable Opsella project", () => {
+    expect(projects).toHaveLength(1);
+    expect(projects[0].slug).toBe("opsella");
   });
 
   it("marks Opsella as the sole flagship, featured on Home", () => {
@@ -128,38 +122,34 @@ describe("projects data", () => {
     expect(flagship[0].featuredOnHome).toBe(true);
   });
 
-  it("features exactly Opsella and Daily Activity Log on Home", () => {
+  it("features only Opsella on Home", () => {
     const featured = projects.filter((p) => p.featuredOnHome).map((p) => p.slug).sort();
-    expect(featured).toEqual(["daily-activity-log", "opsella"]);
+    expect(featured).toEqual(["opsella"]);
   });
 
-  it("has the exact status strings from the copy file", () => {
+  it("uses a qualitative project status instead of unsupported percentages", () => {
     const statuses = Object.fromEntries(projects.map((p) => [p.slug, p.status]));
     expect(statuses).toEqual({
-      "daily-activity-log": "Live",
-      "incident-reporter": "78% complete",
-      gearhub: "70% complete",
-      opsella: "87% complete",
-      "dreamhome-cms": "70% complete",
+      opsella: "In development",
     });
   });
 
-  it("gives every project a 16:9-ready image placeholder with copy-file guidance text", () => {
+  it("gives every project an image path and non-empty alt text", () => {
     for (const project of projects) {
       expect(project.image.src).toMatch(/^\/images\/projects\/.+\.jpg$/);
       expect(project.image.guidance.length).toBeGreaterThan(0);
+      expect(project.image.alt.length).toBeGreaterThan(0);
     }
   });
 
-  it("only Daily Activity Log and DreamHome CMS carry role/stack, per the copy file", () => {
+  it("describes the Opsella role and stack", () => {
     const withRole = projects.filter((p) => p.role).map((p) => p.slug).sort();
-    expect(withRole).toEqual(["daily-activity-log", "dreamhome-cms"]);
+    expect(withRole).toEqual(["opsella"]);
   });
 
-  it("projectStatusState maps 'Live' to live and any percentage status to progress", () => {
+  it("projectStatusState maps published and development statuses", () => {
     expect(projectStatusState("Live")).toBe("live");
-    expect(projectStatusState("87% complete")).toBe("progress");
-    expect(projectStatusState("70% complete")).toBe("progress");
+    expect(projectStatusState("In development")).toBe("progress");
   });
 });
 

@@ -13,23 +13,22 @@ describe("design tokens", () => {
   });
 
   it("defines the warm amber accent for CTAs and highlights", () => {
-    expect(css).toContain("--color-accent: #E2884A");
+    expect(css).toContain("--color-accent: #F1A26E");
   });
 
   it("defines the spec font stack variables", () => {
     expect(css).toContain('--font-display: "Fraunces"');
     expect(css).toContain('--font-body: "Archivo"');
     expect(css).toContain('--font-mono: "IBM Plex Mono"');
+    expect(css).toContain('@import "@fontsource/archivo/400.css"');
   });
 
   it("respects prefers-reduced-motion", () => {
     expect(css).toContain("prefers-reduced-motion: reduce");
   });
 
-  it("defines the reveal animation utility classes", () => {
-    expect(css).toContain(".reveal-1");
-    expect(css).toContain(".reveal-4");
-    expect(css).toContain("@keyframes reveal-up");
+  it("keeps essential hero content visible immediately", () => {
+    expect(css).not.toContain("@keyframes reveal-up");
   });
 
   it("defines the operational signal color (bright mint, legible on dark) and status-dot readout utilities", () => {

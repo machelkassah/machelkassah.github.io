@@ -11,7 +11,7 @@ describe("Experience", () => {
     expect(result).toContain("E-Tracking, Ghana Link Network Services");
     expect(result).toContain("Safety and Compliance Officer");
     expect(result).toContain("Field Technician");
-    expect(result).toContain("2026 – Present");
+    expect(result).not.toMatch(/20\d\d/);
     expect(result).toContain("Sales &amp; Customer Support Technician");
     expect(result.indexOf("Safety and Compliance Officer")).toBeLessThan(result.indexOf("Field Technician"));
     expect(result.indexOf("Field Technician")).toBeLessThan(result.indexOf("Teaching Assistant"));
@@ -20,15 +20,14 @@ describe("Experience", () => {
   it("renders the current role's bullets and omits an empty bullet list for older roles", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(Experience);
-    expect(result).toContain("Monitor compliance across operational stations and track incident and risk reporting");
+    expect(result).toContain("Support compliance monitoring and operational risk reporting");
   });
 
-  it("renders each role's dates as a bracketed log stamp", async () => {
+  it("does not publish unverified employment dates", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(Experience);
-    expect(result).toContain("[2026 – Present]");
-    expect(result).toContain("[2025 – 2026]");
-    expect(result).toContain("[2012 – 2014]");
+    expect(result).not.toMatch(/20\d\d/);
+    expect(result).not.toMatch(/\[20\d\d/);
   });
 });
 

@@ -22,11 +22,12 @@ describe("Header", () => {
     expect(result).toContain('aria-current="page"');
   });
 
-  it("includes a checkbox-driven mobile menu toggle that needs no client JS", async () => {
+  it("includes an accessible mobile menu button with expanded state and a controlled nav", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(Header, { props: {} });
-    expect(result).toContain('id="nav-toggle"');
-    expect(result).toContain('for="nav-toggle"');
+    expect(result).toContain('aria-expanded="false"');
+    expect(result).toContain('aria-controls="primary-nav"');
+    expect(result).toContain('id="primary-nav"');
   });
 
   it("shows a live status readout with the current real role and location", async () => {
@@ -60,6 +61,10 @@ describe("BaseLayout", () => {
     expect(result).toContain("<title>Test Title</title>");
     expect(result).toContain('content="Test description"');
     expect(result).toContain('property="og:title"');
+    expect(result).toContain('rel="canonical"');
+    expect(result).toContain('property="og:image"');
+    expect(result).toContain('href="#main">Skip to content</a>');
+    expect(result).toContain('<main id="main"');
     expect(result).toContain("Body content");
   });
 

@@ -16,11 +16,11 @@ describe("Home page", () => {
     }
   });
 
-  it("sets the composed home title and positioning-statement description", async () => {
+  it("sets the composed home title and concise portfolio description", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(HomePage);
     expect(result).toContain("<title>Machel Kassah — Operations Technologist &amp; Digital Systems Builder</title>");
-    expect(result).toContain('content="I design practical digital systems');
+    expect(result).toContain('content="Machel Kassah builds practical software and improves operational processes');
   });
 
   it("has exactly one h1", async () => {

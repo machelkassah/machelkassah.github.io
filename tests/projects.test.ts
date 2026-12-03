@@ -5,57 +5,45 @@ import ProjectsFull from "../src/components/ProjectsFull.astro";
 import ProjectsPage from "../src/pages/projects.astro";
 
 describe("ProjectsPreview (Home)", () => {
-  it("shows exactly Opsella and Daily Activity Log, Opsella first, with a link to /projects", async () => {
+  it("shows Opsella with a link to /projects and omits unapproved employer/client projects", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(ProjectsPreview);
     expect(result).toContain('id="projects"');
     const opsellaIndex = result.indexOf("Opsella");
-    const dailyIndex = result.indexOf("Daily Activity Log");
     expect(opsellaIndex).toBeGreaterThan(-1);
-    expect(dailyIndex).toBeGreaterThan(-1);
-    expect(opsellaIndex).toBeLessThan(dailyIndex);
+    expect(result).not.toContain("Daily Activity Log");
     expect(result).not.toContain("Incident Reporter");
     expect(result).not.toContain("GearHub");
     expect(result).not.toContain("DreamHome");
     expect(result).toContain('href="/projects"');
   });
 
-  it("shows status-dot chips reflecting Live vs percentage-complete state", async () => {
+  it("shows an in-development status", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(ProjectsPreview);
-    expect(result).toContain("status-dot--live");
     expect(result).toContain("status-dot--progress");
   });
 });
 
 describe("ProjectsFull", () => {
-  it("renders all 5 projects with Opsella first", async () => {
+  it("renders only independently shareable projects", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(ProjectsFull);
-    for (const name of [
-      "Opsella",
-      "Daily Activity Log",
-      "Incident Reporter",
-      "GearHub",
-      "DreamHome CMS and E-commerce Platform",
-    ]) {
-      expect(result).toContain(name);
-    }
-    expect(result.indexOf("Opsella")).toBeLessThan(result.indexOf("Daily Activity Log"));
+    expect(result).toContain("Opsella");
+    expect(result).not.toContain("Daily Activity Log");
+    expect(result).not.toContain("DreamHome");
   });
 
   it("includes stack and role only where the copy file provides them", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(ProjectsFull);
-    expect(result).toContain("AdonisJS · MySQL · Docker · Tailwind CSS · AWS Lightsail");
-    expect(result).toContain("Product design, database architecture, development, deployment");
-    expect(result).toContain("My role:</strong> Developer");
+    expect(result).toContain("AdonisJS · MySQL");
+    expect(result).toContain("My role:</strong> Product design and software development");
   });
 
-  it("shows status-dot chips for all 5 projects, live and in-progress both present", async () => {
+  it("shows an in-development status", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(ProjectsFull);
-    expect(result).toContain("status-dot--live");
     expect(result).toContain("status-dot--progress");
   });
 });

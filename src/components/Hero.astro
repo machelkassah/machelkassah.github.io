@@ -9,19 +9,18 @@ import Blob from "./Blob.astro";
 
 const currentRole = experience[0];
 const flagship = projects.find((p) => p.flagship)!;
-const shipped = projects.find((p) => p.status === "Live")!;
 ---
 
 <section id="home" class="hero section section--decorated">
   <Blob color="teal" size="24rem" top="-8rem" left="-10rem" />
   <div class="container hero__grid">
     <div class="hero__copy">
-      <div class="hero__status reveal reveal-1">
+      <div class="hero__status">
         <span class="status-dot status-dot--live" aria-hidden="true"></span>
         <p class="readout">{site.headline}</p>
       </div>
-      <h1 class="hero__name reveal reveal-2">{site.name}</h1>
-      <dl class="hero__facts reveal reveal-3">
+      <h1 class="hero__name">{site.name}</h1>
+      <dl class="hero__facts">
         <div class="hero__fact">
           <dt class="label">Role</dt>
           <dd>{currentRole.role}</dd>
@@ -31,27 +30,24 @@ const shipped = projects.find((p) => p.status === "Live")!;
           <dd>{contact.location}</dd>
         </div>
       </dl>
-      <div class="hero__ctas reveal reveal-4">
+      <div class="hero__ctas">
         <a class="btn btn--primary" href={site.heroCtaPrimary.href}>{site.heroCtaPrimary.label}</a>
         <a class="btn btn--secondary" href={site.heroCtaSecondary.href}>{site.heroCtaSecondary.label}</a>
       </div>
     </div>
-    <div class="hero__portrait-wrap reveal reveal-2">
+    <div class="hero__portrait-wrap">
       <div class="hero__portrait">
         <ImagePlaceholder
           src={heroImage.src}
           alt={heroImage.alt}
           guidance={heroImage.guidance}
           aspect={heroImage.aspect}
+          priority={true}
         />
       </div>
       <div class="hero__badge hero__badge--top">
         <span class={`status-dot status-dot--${projectStatusState(flagship.status)}`} aria-hidden="true"></span>
         <span>{flagship.name} · {flagship.status}</span>
-      </div>
-      <div class="hero__badge hero__badge--bottom">
-        <span class={`status-dot status-dot--${projectStatusState(shipped.status)}`} aria-hidden="true"></span>
-        <span>{shipped.name} · {shipped.status}</span>
       </div>
     </div>
   </div>
@@ -154,9 +150,9 @@ const shipped = projects.find((p) => p.status === "Live")!;
       grid-template-columns: 1fr;
     }
     .hero__portrait-wrap {
-      max-width: 16rem;
+      max-width: 12rem;
       margin: 0 auto var(--space-3);
-      order: -1;
+      order: 1;
     }
     .hero__badge {
       font-size: 0.6rem;

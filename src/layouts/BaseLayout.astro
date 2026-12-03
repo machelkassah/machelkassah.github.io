@@ -10,6 +10,7 @@ export interface Props {
 }
 
 const { title, description, currentPath = "/" } = Astro.props;
+const siteUrl = Astro.site ?? new URL("https://machelkassah.github.io");
 ---
 
 <html lang="en">
@@ -21,17 +22,26 @@ const { title, description, currentPath = "/" } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <meta property="og:site_name" content="Machel Kassah" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, siteUrl).href} />
+    <meta property="og:image" content={new URL("/images/about-secondary.jpg", siteUrl).href} />
+    <meta property="og:image:alt" content="Machel Kassah speaking at an event" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, siteUrl).href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: "Machel Kassah",
+      jobTitle: "Operations Technologist & Digital Systems Builder",
+      url: new URL("/", siteUrl).href,
+      address: { "@type": "PostalAddress", addressLocality: "Accra", addressCountry: "GH" },
+    })} />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <Header currentPath={currentPath} />
-    <slot />
+    <main id="main" tabindex="-1"><slot /></main>
     <Footer />
   </body>
 </html>

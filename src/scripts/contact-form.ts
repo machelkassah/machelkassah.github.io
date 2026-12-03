@@ -29,11 +29,11 @@ export async function submitContactForm(
       status.dataset.state = "success";
       form.reset();
     } else {
-      status.textContent = "Something went wrong sending that. Please try emailing directly instead.";
+      status.textContent = "Something went wrong sending that. Please email machelkassah@gmail.com instead.";
       status.dataset.state = "error";
     }
   } catch {
-    status.textContent = "Something went wrong sending that. Please try emailing directly instead.";
+    status.textContent = "Something went wrong sending that. Please email machelkassah@gmail.com instead.";
     status.dataset.state = "error";
   }
 }

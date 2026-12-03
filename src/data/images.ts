@@ -6,8 +6,8 @@ export interface ImageSlot {
 }
 
 export const heroImage: ImageSlot = {
-  src: "/images/hero-portrait.png",
-  alt: "Portrait of Machel Kassah, high-angle studio shot, wearing glasses and a rust-brown overshirt against a dark background",
+  src: "/images/about-secondary.jpg",
+  alt: "Machel Kassah speaking at an event",
   guidance:
     "Professional headshot, front-facing, neutral or softly blurred background, good lighting. Suggested crop: square or 4:5 portrait, at least 1200px on the short side.",
   aspect: "864/1184",

@@ -23,16 +23,15 @@ describe("Hero", () => {
   it("renders the real hero photo, not a placeholder", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(Hero);
-    expect(result).toContain('src="/images/hero-portrait.png"');
-    expect(result).toContain("aspect-ratio: 864/1184");
+    expect(result).toContain('src="/images/about-secondary.jpg"');
+    expect(result).toContain('fetchpriority="high"');
   });
 
   it("shows floating status badges grounded in real project data next to the photo", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(Hero);
     expect(result).toContain("hero__badge");
-    expect(result).toContain("Opsella · 87% complete");
-    expect(result).toContain("Daily Activity Log · Live");
+    expect(result).toContain("Opsella · In development");
     expect(result).toContain("status-dot--progress");
   });
 
@@ -62,10 +61,9 @@ describe("About", () => {
     expect(result).toContain("drawn to problems that sit between people, process, and technology");
   });
 
-  it("renders the real secondary photo, not a placeholder", async () => {
+  it("keeps approved event photography in the hero rather than duplicating it", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(About);
-    expect(result).toContain('src="/images/about-secondary.jpg"');
-    expect(result).toContain("aspect-ratio: 736/1080");
+    expect(result).not.toContain('src="/images/about-secondary.jpg"');
   });
 });

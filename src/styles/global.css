@@ -1,4 +1,13 @@
+@import "@fontsource/fraunces/400.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/archivo/400.css";
+@import "@fontsource/archivo/500.css";
+@import "@fontsource/archivo/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
 :root {
+  color-scheme: dark;
   /* Deep teal is the dominant canvas - not an accent. Warm ivory carries
      text, warm amber carries CTAs/highlights (classic teal/amber
      complementary pairing), bright mint is reserved for "live" status,
@@ -10,8 +19,9 @@
   --color-surface: #17403F;
   --color-ink: #F5F0E4;
   --color-ink-muted: #9DC2BE;
-  --color-accent: #E2884A;
-  --color-accent-tint: rgba(226, 136, 74, 0.35);
+  --color-accent: #F1A26E;
+  --color-accent-on-light: #A8541B;
+  --color-accent-tint: rgba(241, 162, 110, 0.35);
   --color-signal: #5FCE9A;
   --color-signal-tint: rgba(95, 206, 154, 0.3);
   --color-teal: #6FD8C9;
@@ -76,6 +86,30 @@ p { margin: 0 0 var(--space-2); }
 
 a {
   color: var(--color-accent);
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  transform: translateY(-160%);
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+:focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 3px;
+}
+
+html { scroll-padding-top: 6rem; }
+
+@media (max-width: 640px) {
+  .section { padding-top: var(--space-4); padding-bottom: var(--space-4); }
 }
 
 .section {
@@ -148,26 +182,6 @@ a {
   }
 }
 
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.reveal {
-  animation: reveal-up 0.6s ease both;
-}
-
-.reveal-1 { animation-delay: 0.05s; }
-.reveal-2 { animation-delay: 0.2s; }
-.reveal-3 { animation-delay: 0.35s; }
-.reveal-4 { animation-delay: 0.5s; }
-
 /* Operations-readout signature: a live status dot + mono data line,
    echoed in the header strip, hero facts, and project status chips. */
 .readout {
@@ -193,17 +207,11 @@ a {
 .status-dot--live {
   background-color: var(--color-signal);
   box-shadow: 0 0 0 3px var(--color-signal-tint);
-  animation: status-pulse 2.4s ease-in-out infinite;
 }
 
 .status-dot--progress {
   background-color: var(--color-accent);
   box-shadow: 0 0 0 3px var(--color-accent-tint);
-}
-
-@keyframes status-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
 }
 
 /* Soft atmospheric background shapes. A section using .blob needs

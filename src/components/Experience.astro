@@ -8,7 +8,6 @@ import { experience } from "../data/experience";
     <ol class="timeline">
       {experience.map((entry) => (
         <li class="timeline__item">
-          <p class="timeline__stamp">[{entry.dates}]</p>
           <div class="timeline__content">
             <h3>{entry.role}</h3>
             <p class="timeline__company">{entry.company}</p>
@@ -36,21 +35,13 @@ import { experience } from "../data/experience";
 
   .timeline__item {
     display: grid;
-    grid-template-columns: 11rem 1fr;
-    gap: var(--space-3);
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
     padding: var(--space-3);
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-card);
-  }
-
-  .timeline__stamp {
-    margin: 0.2rem 0 0;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    letter-spacing: 0.02em;
-    color: var(--color-accent);
   }
 
   .timeline__company {

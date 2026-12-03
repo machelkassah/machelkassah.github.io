@@ -22,13 +22,12 @@ const navItems = [
 <header class="site-header">
   <div class="site-header__inner container">
     <a href="/" class="site-header__name">Machel Kassah</a>
-    <input type="checkbox" id="nav-toggle" class="site-header__toggle-input" aria-hidden="true" />
-    <label for="nav-toggle" class="site-header__toggle" aria-label="Toggle navigation">
+    <button type="button" class="site-header__toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
       <span></span>
       <span></span>
       <span></span>
-    </label>
-    <nav aria-label="Primary" class="site-header__nav-wrap">
+    </button>
+    <nav id="primary-nav" aria-label="Primary" class="site-header__nav-wrap">
       <ul class="site-header__nav">
         {navItems.map((item) => (
           <li>
@@ -55,6 +54,34 @@ const navItems = [
   </div>
 </header>
 
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".site-header__toggle");
+  const nav = document.querySelector<HTMLElement>("#primary-nav");
+
+  function setMenuOpen(open: boolean) {
+    toggle?.setAttribute("aria-expanded", String(open));
+    toggle?.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    nav?.classList.toggle("is-open", open);
+  }
+
+  toggle?.addEventListener("click", () => setMenuOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    setMenuOpen(false);
+    const targetUrl = new URL(link.href);
+    if (targetUrl.pathname === window.location.pathname && targetUrl.hash) {
+      const target = document.querySelector<HTMLElement>(targetUrl.hash);
+      target?.setAttribute("tabindex", "-1");
+      target?.focus({ preventScroll: true });
+    }
+  }));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav?.classList.contains("is-open")) {
+      setMenuOpen(false);
+      toggle?.focus();
+    }
+  });
+</script>
+
 <style>
   .site-header {
     position: sticky;
@@ -80,22 +107,23 @@ const navItems = [
     text-decoration: none;
   }
 
-  .site-header__toggle-input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-  }
-
   .site-header__toggle {
     display: none;
     flex-direction: column;
     gap: 4px;
-    width: 24px;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
     cursor: pointer;
   }
 
   .site-header__toggle span {
     display: block;
+    width: 20px;
     height: 2px;
     background-color: var(--color-ink);
   }
@@ -152,7 +180,7 @@ const navItems = [
       padding: var(--space-2);
     }
 
-    .site-header__toggle-input:checked ~ .site-header__nav-wrap {
+    .site-header__nav-wrap.is-open {
       display: block;
     }
 

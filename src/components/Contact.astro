@@ -34,17 +34,14 @@ import Blob from "./Blob.astro";
       <p class="contact__note">{contact.responseNote}</p>
     </div>
     <form class="contact__form" action={contact.formEndpoint} method="POST">
-      <!--
-        Replace `web3formsAccessKey` in src/data/contact.ts with your real
-        access key from web3forms.com once you've created one.
-      -->
       <input type="hidden" name="access_key" value={contact.web3formsAccessKey} />
       <input type="hidden" name="subject" value="New message from machelkassah.github.io" />
+      <input type="checkbox" name="botcheck" class="contact__botcheck" tabindex="-1" autocomplete="off" />
       <label for="name">Name</label>
-      <input id="name" name="name" type="text" required />
+      <input id="name" name="name" type="text" autocomplete="name" required />
 
       <label for="email">Email</label>
-      <input id="email" name="email" type="email" required />
+      <input id="email" name="email" type="email" autocomplete="email" required />
 
       <label for="message">Message</label>
       <textarea id="message" name="message" rows="5" required></textarea>
@@ -64,7 +61,10 @@ import Blob from "./Blob.astro";
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!form || !status) return;
-    submitContactForm(new FormData(form), form, status, window.fetch.bind(window));
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) button.disabled = true;
+    submitContactForm(new FormData(form), form, status, window.fetch.bind(window))
+      .finally(() => { if (button) button.disabled = false; });
   });
 </script>
 
@@ -86,6 +86,7 @@ import Blob from "./Blob.astro";
 
   .contact__list dd {
     margin: 0;
+    overflow-wrap: anywhere;
   }
 
   .contact__note {
@@ -100,6 +101,7 @@ import Blob from "./Blob.astro";
 
   .contact__form input,
   .contact__form textarea {
+    font-size: 1rem;
     font-family: var(--font-body);
     padding: var(--space-1);
     border: 1px solid var(--color-border);
@@ -115,6 +117,17 @@ import Blob from "./Blob.astro";
     cursor: pointer;
   }
 
+  .contact__form button:disabled { opacity: 0.65; cursor: wait; }
+  .contact__botcheck { display: none; }
+  .contact__form-status[data-state="success"] { color: var(--color-signal); }
+  .contact__form-status[data-state="error"] { color: #ffb4a6; }
+  .contact__form-status[data-state="pending"] { color: var(--color-ink-muted); }
+  .contact__form-status:empty { display: none; }
+
+  @media (prefers-color-scheme: dark) {
+    .contact__form input, .contact__form textarea { color-scheme: dark; }
+  }
+
   .contact__form-status {
     font-family: var(--font-mono);
     font-size: 0.85rem;
@@ -123,6 +136,7 @@ import Blob from "./Blob.astro";
   @media (max-width: 800px) {
     .contact__grid {
       grid-template-columns: 1fr;
+      padding: var(--space-3);
     }
   }
 </style>
