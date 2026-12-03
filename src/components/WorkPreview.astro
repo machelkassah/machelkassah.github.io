@@ -1,0 +1,67 @@
+---
+import { projects, projectStatusState } from "../data/projects";
+import { ventures } from "../data/ventures";
+
+const flagship = projects.find((project) => project.flagship);
+const otherVentures = ventures.filter((venture) => venture.slug !== "opsella");
+---
+
+<section id="work" class="work section section--alt">
+  <div class="container">
+    <div class="work__heading">
+      <div><p class="label">Selected work and ventures</p><h2>Work</h2></div>
+      <div class="work__links"><a href="/projects">All projects</a><a href="/ventures">All ventures</a></div>
+    </div>
+    {flagship && (
+      <article class="work__feature">
+        <div class="work__feature-copy">
+          <p class="readout"><span class={`status-dot status-dot--${projectStatusState(flagship.status)}`} aria-hidden="true"></span>{flagship.status}</p>
+          <h3>{flagship.name}</h3>
+          <p>{flagship.description}</p>
+          <dl class="work__details">
+            {flagship.role && <div><dt class="label">Role</dt><dd>{flagship.role}</dd></div>}
+            {flagship.stack && <div><dt class="label">Stack</dt><dd>{flagship.stack.join(", ")}</dd></div>}
+          </dl>
+          <a class="work__detail-link" href="/projects">Explore Opsella</a>
+        </div>
+      </article>
+    )}
+    <div class="work__venture-list">
+      {otherVentures.map((venture) => (
+        <article class="work__venture-row">
+          <h3>{venture.name}</h3>
+          <p>{venture.description}</p>
+          <a href="/ventures" aria-label={`Learn more about ${venture.name}`}>View venture</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .work__heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.25rem; }
+  .work__heading .label { margin: 0 0 0.6rem; }
+  .work__heading h2 { margin: 0; }
+  .work__links { display: flex; gap: 1.25rem; padding-bottom: 0.25rem; font-family: var(--font-mono); font-size: 0.78rem; }
+  .work__links a { min-height: 44px; display: inline-flex; align-items: center; }
+  .work__feature { position: relative; overflow: hidden; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
+  .work__feature-copy { position: relative; z-index: 1; max-width: 58ch; }
+  .work__feature .readout { margin-bottom: 0.9rem; }
+  .work__feature h3 { margin: 0 0 0.65rem; font-size: 2.3rem; }
+  .work__feature-copy > p:not(.readout) { color: var(--color-ink-muted); }
+  .work__details { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 1.5rem 0; }
+  .work__details dt { margin-bottom: 0.2rem; }
+  .work__details dd { margin: 0; }
+  .work__detail-link { display: inline-block; min-height: 44px; color: var(--color-ink); text-underline-offset: 0.25em; }
+  .work__venture-list { margin-top: 1.25rem; }
+  .work__venture-row { display: grid; grid-template-columns: minmax(10rem, 0.7fr) minmax(0, 2fr) auto; align-items: baseline; gap: 1.25rem; padding: 1.25rem 0; border-bottom: 1px solid var(--color-border); }
+  .work__venture-row h3 { margin: 0; font-size: 1.3rem; }
+  .work__venture-row p { margin: 0; max-width: 58ch; color: var(--color-ink-muted); }
+  .work__venture-row a { min-height: 44px; display: inline-flex; align-items: center; justify-content: flex-end; font-family: var(--font-mono); font-size: 0.75rem; white-space: nowrap; }
+  @media (max-width: 700px) {
+    .work__heading { align-items: start; flex-direction: column; gap: 1rem; }
+    .work__venture-row { grid-template-columns: 1fr auto; gap: 0.35rem 1rem; }
+    .work__venture-row p { grid-column: 1 / -1; grid-row: 2; }
+    .work__venture-row a { grid-column: 2; grid-row: 1; }
+  }
+</style>

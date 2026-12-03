@@ -1,79 +1,39 @@
 ---
 import { skills } from "../data/skills";
-import SkillIcon from "./SkillIcon.astro";
-import Blob from "./Blob.astro";
 
-const categoryIcon: Record<string, "paintbrush" | "laptop" | "wrench" | "server" | "briefcase"> = {
-  "Digital & Creative": "paintbrush",
-  "Software Development": "laptop",
-  "Operations & Compliance": "wrench",
-  "Infrastructure & Deployment": "server",
-  "Business & Leadership": "briefcase",
-};
+const priorityCategories = ["Operations & Compliance", "Software Development"];
+const orderedSkills = [...skills].sort((a, b) => {
+  const aIndex = priorityCategories.indexOf(a.category);
+  const bIndex = priorityCategories.indexOf(b.category);
+  return (aIndex === -1 ? priorityCategories.length : aIndex) - (bIndex === -1 ? priorityCategories.length : bIndex);
+});
 ---
 
-<section id="skills" class="skills section section--decorated">
-  <Blob color="teal" size="22rem" bottom="-10rem" right="-8rem" />
-  <div class="container">
-    <h2>Skills</h2>
-    <div class="skills__grid">
-      {skills.map((group) => (
-        <div class="skills__group card">
-          <div class="skills__group-head">
-            <p class="label">{group.category}</p>
-            {categoryIcon[group.category] && <SkillIcon type={categoryIcon[group.category]} />}
-          </div>
-          <ul class="skills__items">
-            {group.items.map((item) => <li>{item}</li>)}
-          </ul>
+<section id="skills" class="skills section section--alt">
+  <div class="container skills__layout">
+    <div class="skills__rail"><p class="label">Areas of practice</p><h2>Skills</h2></div>
+    <dl class="skills__list">
+      {orderedSkills.map((group) => (
+        <div class="skills__row">
+          <dt>{group.category}</dt>
+          <dd>{group.items.map((item, index) => <span>{item}{index < group.items.length - 1 ? ", " : ""}</span>)}</dd>
         </div>
       ))}
-    </div>
+    </dl>
   </div>
 </section>
 
 <style>
-  .skills__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: var(--space-3);
-    margin-top: var(--space-4);
-  }
-
-  .skills__group {
-    padding: var(--space-3);
-  }
-
-  .skills__group-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-2);
-  }
-
-  .skills__group-head :global(.skill-icon) {
-    width: 1.35rem;
-    height: 1.35rem;
-    flex-shrink: 0;
-    color: var(--color-teal);
-  }
-
-  .skills__items {
-    list-style: none;
-    margin: var(--space-1) 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 0.6rem;
-  }
-
-  .skills__items li {
-    font-size: 0.9rem;
-  }
-
-  .skills__items li:not(:last-child)::after {
-    content: "·";
-    margin-left: 0.6rem;
-    color: var(--color-ink-muted);
+  .skills__layout { display: grid; grid-template-columns: minmax(12rem, 0.65fr) minmax(0, 2fr); gap: clamp(2rem, 6vw, 6rem); }
+  .skills__rail .label { margin: 0 0 0.7rem; }
+  .skills__rail h2 { margin: 0; }
+  .skills__list { margin: 0; }
+  .skills__row { display: grid; grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.5fr); gap: 1.5rem; padding: 1.2rem 0; border-top: 1px solid var(--color-border); }
+  .skills__row:last-child { border-bottom: 1px solid var(--color-border); }
+  .skills__row dt { color: var(--color-accent); font-family: var(--font-mono); font-size: 0.82rem; }
+  .skills__row dd { margin: 0; }
+  @media (max-width: 800px) {
+    .skills__layout { grid-template-columns: 1fr; gap: 1.5rem; }
+    .skills__row { grid-template-columns: 1fr; gap: 0.35rem; }
   }
 </style>

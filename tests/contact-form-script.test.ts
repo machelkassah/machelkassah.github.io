@@ -18,7 +18,7 @@ describe("submitContactForm", () => {
     await submitContactForm(new FormData(), form, status, fetchImpl as unknown as typeof fetch);
 
     expect(status.dataset.state).toBe("success");
-    expect(status.textContent).toContain("sent");
+    expect(status.textContent).toMatch(/^Sent\./);
     expect(form.reset).toHaveBeenCalledOnce();
   });
 
@@ -30,6 +30,7 @@ describe("submitContactForm", () => {
     await submitContactForm(new FormData(), form, status, fetchImpl as unknown as typeof fetch);
 
     expect(status.dataset.state).toBe("error");
+    expect(status.textContent).toMatch(/^Not sent\./);
     expect(form.reset).not.toHaveBeenCalled();
   });
 
@@ -41,6 +42,7 @@ describe("submitContactForm", () => {
     await submitContactForm(new FormData(), form, status, fetchImpl as unknown as typeof fetch);
 
     expect(status.dataset.state).toBe("error");
+    expect(status.textContent).toMatch(/^Not sent\./);
   });
 
   it("calls fetch with the form's action, POST, and Accept: application/json", async () => {

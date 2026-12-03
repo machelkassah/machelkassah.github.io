@@ -19,8 +19,8 @@ describe("site data", () => {
   });
 
   it("has the two hero CTAs from the copy file", () => {
-    expect(site.heroCtaPrimary).toEqual({ label: "View My Work", href: "/projects" });
-    expect(site.heroCtaSecondary).toEqual({ label: "Get in Touch", href: "#contact" });
+    expect(site.heroCtaPrimary).toEqual({ label: "Get in touch", href: "#contact" });
+    expect(site.heroCtaSecondary).toEqual({ label: "View my work", href: "/projects" });
   });
 
   it("has exactly the 4 About paragraphs from the copy file, in order, with Enthrive/DeleOps/Opsella emphasized", () => {
@@ -35,8 +35,10 @@ describe("site data", () => {
 
 describe("site images", () => {
   it("defines the hero portrait at its real photo's aspect ratio and path", () => {
-    expect(heroImage.aspect).toBe("864/1184");
-    expect(heroImage.src).toBe("/images/about-secondary.jpg");
+    expect(heroImage.aspect).toBe("3/4");
+    expect(heroImage.src).toBe("/images/hero-portrait.jpg");
+    expect(heroImage.width).toBe(960);
+    expect(heroImage.height).toBe(1280);
   });
 
   it("defines the secondary About photo at its real photo's aspect ratio and path", () => {

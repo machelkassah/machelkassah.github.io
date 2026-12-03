@@ -10,7 +10,8 @@ describe("LeadershipEducation", () => {
     expect(result).toContain("Leadership &amp; Community");
     expect(result).toContain("Volunteer, Google Developer Conference, Ghana 2025");
     expect(result).toContain("Member, Linux Accra User Group");
-    expect(result).toContain("Education &amp; Certifications");
+    expect(result).toContain("Education &amp; Community");
+    expect(result).toContain("Certifications");
     expect(result).toContain("MSc Computer Science");
     expect(result).toContain("University of Ghana, Legon");
     expect(result).toContain("BSc Information Technology Education");

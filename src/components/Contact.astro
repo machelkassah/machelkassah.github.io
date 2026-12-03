@@ -1,22 +1,19 @@
 ---
 import { contact } from "../data/contact";
-import Blob from "./Blob.astro";
 ---
 
-<section id="contact" class="contact section section--decorated">
-  <Blob color="accent" size="20rem" top="-6rem" left="-8rem" />
-  <Blob color="teal" size="18rem" bottom="-8rem" right="-6rem" />
+<section id="contact" class="contact section">
   <div class="container contact__grid card">
     <div class="contact__info">
       <h2>Contact</h2>
       <dl class="contact__list">
         <div>
-          <dt class="label">Personal</dt>
-          <dd><a href={`mailto:${contact.personalEmail}`}>{contact.personalEmail}</a></dd>
-        </div>
-        <div>
           <dt class="label">Business inquiries</dt>
           <dd><a href={`mailto:${contact.businessEmail}`}>{contact.businessEmail}</a></dd>
+        </div>
+        <div>
+          <dt class="label">Personal</dt>
+          <dd><a href={`mailto:${contact.personalEmail}`}>{contact.personalEmail}</a></dd>
         </div>
         <div>
           <dt class="label">LinkedIn</dt>
@@ -33,18 +30,21 @@ import Blob from "./Blob.astro";
       </dl>
       <p class="contact__note">{contact.responseNote}</p>
     </div>
-    <form class="contact__form" action={contact.formEndpoint} method="POST">
+    <form class="contact__form" action={contact.formEndpoint} method="POST" novalidate>
       <input type="hidden" name="access_key" value={contact.web3formsAccessKey} />
       <input type="hidden" name="subject" value="New message from machelkassah.github.io" />
       <input type="checkbox" name="botcheck" class="contact__botcheck" tabindex="-1" autocomplete="off" />
       <label for="name">Name</label>
-      <input id="name" name="name" type="text" autocomplete="name" required />
+      <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" required />
+      <p class="contact__field-error" id="name-error" hidden></p>
 
       <label for="email">Email</label>
-      <input id="email" name="email" type="email" autocomplete="email" required />
+      <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required />
+      <p class="contact__field-error" id="email-error" hidden></p>
 
       <label for="message">Message</label>
-      <textarea id="message" name="message" rows="5" required></textarea>
+      <textarea id="message" name="message" rows="5" aria-describedby="message-error" required></textarea>
+      <p class="contact__field-error" id="message-error" hidden></p>
 
       <button class="btn btn--primary" type="submit">Send message</button>
       <p class="contact__form-status" role="status" aria-live="polite"></p>
@@ -58,13 +58,64 @@ import Blob from "./Blob.astro";
   const form = document.querySelector<HTMLFormElement>(".contact__form");
   const status = document.querySelector<HTMLParagraphElement>(".contact__form-status");
 
+  const fields = [...(form?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[required], textarea[required]") ?? [])];
+
+  function updateFieldError(field: HTMLInputElement | HTMLTextAreaElement) {
+    const error = document.getElementById(`${field.id}-error`);
+    const label = form?.querySelector<HTMLLabelElement>(`label[for="${field.id}"]`)?.textContent ?? "This field";
+    const message = field.validity.valueMissing
+      ? `${label} is required.`
+      : field.validity.typeMismatch
+        ? "Enter a valid email address."
+        : "";
+    if (message) field.setAttribute("aria-invalid", "true");
+    else field.removeAttribute("aria-invalid");
+    if (error) {
+      error.textContent = message;
+      error.hidden = !message;
+    }
+    return Boolean(message);
+  }
+
+  function clearFieldErrors() {
+    fields.forEach((field) => {
+      field.removeAttribute("aria-invalid");
+      const error = document.getElementById(`${field.id}-error`);
+      if (error) {
+        error.textContent = "";
+        error.hidden = true;
+      }
+    });
+  }
+
+  fields.forEach((field) => field.addEventListener("input", () => {
+    if (field.hasAttribute("aria-invalid")) updateFieldError(field);
+  }));
+
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!form || !status) return;
+    const invalidFields = fields.filter(updateFieldError);
+    if (invalidFields.length) {
+      status.textContent = "Not sent. Please correct the fields marked below.";
+      status.dataset.state = "error";
+      invalidFields[0].focus();
+      return;
+    }
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-    if (button) button.disabled = true;
+    const originalLabel = button?.textContent ?? "Send message";
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Sending…";
+    }
     submitContactForm(new FormData(form), form, status, window.fetch.bind(window))
-      .finally(() => { if (button) button.disabled = false; });
+      .finally(() => {
+        if (button) {
+          button.disabled = false;
+          button.textContent = originalLabel;
+        }
+        clearFieldErrors();
+      });
   });
 </script>
 
@@ -122,6 +173,9 @@ import Blob from "./Blob.astro";
   .contact__form-status[data-state="success"] { color: var(--color-signal); }
   .contact__form-status[data-state="error"] { color: #ffb4a6; }
   .contact__form-status[data-state="pending"] { color: var(--color-ink-muted); }
+  .contact__field-error { margin: -0.35rem 0 0.45rem; color: #ffb4a6; font-size: 0.85rem; }
+  .contact__form input[aria-invalid="true"],
+  .contact__form textarea[aria-invalid="true"] { border-color: #ffb4a6; }
   .contact__form-status:empty { display: none; }
 
   @media (prefers-color-scheme: dark) {

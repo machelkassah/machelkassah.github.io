@@ -14,8 +14,8 @@ describe("Hero", () => {
     expect(result).toContain("Machel Kassah");
     expect(result).toContain("Operations Technologist");
     expect(result).toContain("Digital Systems Builder");
-    expect(result).toContain(">View My Work<");
-    expect(result).toContain(">Get in Touch<");
+    expect(result).toContain(">Get in touch<");
+    expect(result).toContain(">View my work<");
     expect(result).toContain('href="/projects"');
     expect(result).toContain('href="#contact"');
   });
@@ -23,27 +23,30 @@ describe("Hero", () => {
   it("renders the real hero photo, not a placeholder", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(Hero);
-    expect(result).toContain('src="/images/about-secondary.jpg"');
+    expect(result).toContain('src="/images/hero-portrait.jpg"');
+    expect(result).toContain('alt="Machel Kassah seated at work wearing a light shirt"');
+    expect(result).toContain('width="960" height="1280"');
     expect(result).toContain('fetchpriority="high"');
   });
 
-  it("shows floating status badges grounded in real project data next to the photo", async () => {
+  it("shows the project status in the grounded hero ledger", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(Hero);
-    expect(result).toContain("hero__badge");
-    expect(result).toContain("Opsella · In development");
+    expect(result).toContain("hero__ledger");
+    expect(result).toContain("Opsella</a> — In development");
     expect(result).toContain("status-dot--progress");
   });
 
-  it("masks the portrait into a feathered oval instead of a hard-cornered card", () => {
-    expect(heroSource).toContain("mask-image");
-    expect(heroSource).not.toContain("border-radius: 1.5rem");
+  it("uses a clear framed photo with an offset accent outline", () => {
+    expect(heroSource).toContain("hero__portrait-wrap::after");
+    expect(heroSource).toContain("object-position: 50% 30%");
+    expect(heroSource).not.toContain("mask-image");
   });
 
   it("shows a live status readout and a facts rule with the real current role and location", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(Hero);
-    expect(result).toContain("status-dot--live");
+    expect(result).toContain("status-dot--progress");
     expect(result).toContain("Safety and Compliance Officer");
     expect(result).toContain("Accra, Ghana");
   });
@@ -61,9 +64,9 @@ describe("About", () => {
     expect(result).toContain("drawn to problems that sit between people, process, and technology");
   });
 
-  it("keeps approved event photography in the hero rather than duplicating it", async () => {
+  it("keeps the hero portrait out of the About section instead of duplicating it", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(About);
-    expect(result).not.toContain('src="/images/about-secondary.jpg"');
+    expect(result).not.toContain('src="/images/hero-portrait.jpg"');
   });
 });

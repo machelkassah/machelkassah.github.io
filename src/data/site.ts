@@ -8,8 +8,8 @@ export const site = {
   headline: "Operations Technologist & Digital Systems Builder",
   positioningStatement:
     "I design practical digital systems, strengthen operational processes, and turn real business problems into working technology — spanning compliance, software development, and data.",
-  heroCtaPrimary: { label: "View My Work", href: "/projects" } as CtaLink,
-  heroCtaSecondary: { label: "Get in Touch", href: "#contact" } as CtaLink,
+  heroCtaPrimary: { label: "Get in touch", href: "#contact" } as CtaLink,
+  heroCtaSecondary: { label: "View my work", href: "/projects" } as CtaLink,
   about: {
     paragraphs: [
       "I work at the intersection of operations, compliance, and technology — building the systems that keep organizations running, and the software that makes running them easier.",

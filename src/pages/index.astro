@@ -1,12 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
-import PullQuote from "../components/PullQuote.astro";
 import About from "../components/About.astro";
 import Experience from "../components/Experience.astro";
 import Skills from "../components/Skills.astro";
-import ProjectsPreview from "../components/ProjectsPreview.astro";
-import VenturesPreview from "../components/VenturesPreview.astro";
+import WorkPreview from "../components/WorkPreview.astro";
 import LeadershipEducation from "../components/LeadershipEducation.astro";
 import Contact from "../components/Contact.astro";
 import { site } from "../data/site";
@@ -18,12 +16,10 @@ import { site } from "../data/site";
   currentPath="/"
 >
   <Hero />
-  <PullQuote />
   <About />
+  <WorkPreview />
   <Experience />
   <Skills />
-  <ProjectsPreview />
-  <VenturesPreview />
   <LeadershipEducation />
   <Contact />
 </BaseLayout>

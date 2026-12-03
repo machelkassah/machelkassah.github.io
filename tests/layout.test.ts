@@ -5,15 +5,16 @@ import Footer from "../src/components/Footer.astro";
 import BaseLayout from "../src/layouts/BaseLayout.astro";
 
 describe("Header", () => {
-  it("links About/Experience/Skills/Contact to Home anchors and Projects/Ventures to their own pages", async () => {
+  it("links About/Work/Experience/Skills to Home anchors and uses a separate Contact action", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(Header, { props: {} });
     expect(result).toContain('href="/#about"');
     expect(result).toContain('href="/#experience"');
     expect(result).toContain('href="/#skills"');
+    expect(result).toContain('href="/#work"');
     expect(result).toContain('href="/#contact"');
-    expect(result).toContain('href="/projects"');
-    expect(result).toContain('href="/ventures"');
+    expect(result).not.toContain('>Projects</a>');
+    expect(result).not.toContain('>Ventures</a>');
   });
 
   it("marks the current page active via aria-current", async () => {
@@ -30,23 +31,23 @@ describe("Header", () => {
     expect(result).toContain('id="primary-nav"');
   });
 
-  it("shows a live status readout with the current real role and location", async () => {
+  it("keeps the compact header free of repeated status metadata", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(Header, { props: {} });
-    expect(result).toContain("status-dot--live");
-    expect(result).toContain("Safety and Compliance Officer");
-    expect(result).toContain("Accra, Ghana");
+    expect(result).not.toContain("status-dot--live");
+    expect(result).not.toContain("Safety and Compliance Officer");
   });
 });
 
 describe("Footer", () => {
-  it("shows the personal email, LinkedIn, GitHub, and location, and no phone number", async () => {
+  it("shows projects, ventures, LinkedIn and GitHub, and no phone number", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(Footer);
-    expect(result).toContain("machelkassah@gmail.com");
     expect(result).toContain("linkedin.com/in/machelkassah");
     expect(result).toContain("github.com/machelkassah");
-    expect(result).toContain("Accra, Ghana");
+    expect(result).toContain(">Projects</a>");
+    expect(result).toContain(">Ventures</a>");
+    expect(result).toContain("Back to top");
     expect(result.toLowerCase()).not.toMatch(/\+233|tel:/);
   });
 });

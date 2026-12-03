@@ -47,10 +47,11 @@ describe("Skills", () => {
     expect(result).toContain("Web server &amp; domain configuration");
   });
 
-  it("gives every one of the 5 skill categories a distinct icon", async () => {
+  it("presents the highest-relevance skill groups first without decorative icons", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(Skills);
-    const iconCount = (result.match(/class="skill-icon"/g) ?? []).length;
-    expect(iconCount).toBe(5);
+    expect(result.indexOf("Operations &amp; Compliance")).toBeLessThan(result.indexOf("Software Development"));
+    expect(result).not.toContain("skill-icon");
+    expect(result).toContain('class="skills__row"');
   });
 });

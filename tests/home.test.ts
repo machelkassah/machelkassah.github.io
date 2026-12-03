@@ -6,7 +6,7 @@ describe("Home page", () => {
   it("assembles every section in the spec's order with the right ids", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(HomePage);
-    const ids = ["home", "about", "experience", "skills", "projects", "ventures", "education", "contact"];
+    const ids = ["home", "about", "work", "experience", "skills", "education", "contact"];
     let lastIndex = -1;
     for (const id of ids) {
       const idx = result.indexOf(`id="${id}"`);

@@ -34,6 +34,16 @@ describe("Contact", () => {
     expect(result).not.toContain('name="phone"');
   });
 
+  it("provides inline validation descriptions and submits with custom field errors", async () => {
+    const container = await AstroContainer.create();
+    const result = await container.renderToString(Contact);
+    expect(result).toContain("novalidate");
+    expect(result).toContain('aria-describedby="name-error"');
+    expect(result).toContain('aria-describedby="email-error"');
+    expect(result).toContain('aria-describedby="message-error"');
+    expect(result).toContain('id="email-error"');
+  });
+
   it("includes the response-time note from the copy file", async () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(Contact);

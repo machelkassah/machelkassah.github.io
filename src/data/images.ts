@@ -3,14 +3,17 @@ export interface ImageSlot {
   alt: string;
   guidance: string;
   aspect: string;
+  width: number;
+  height: number;
 }
 
 export const heroImage: ImageSlot = {
-  src: "/images/about-secondary.jpg",
-  alt: "Machel Kassah speaking at an event",
-  guidance:
-    "Professional headshot, front-facing, neutral or softly blurred background, good lighting. Suggested crop: square or 4:5 portrait, at least 1200px on the short side.",
-  aspect: "864/1184",
+  src: "/images/hero-portrait.jpg",
+  alt: "Machel Kassah seated at work wearing a light shirt",
+  guidance: "Workplace portrait of Machel Kassah",
+  aspect: "3/4",
+  width: 960,
+  height: 1280,
 };
 
 export const aboutSecondaryImage: ImageSlot = {
@@ -19,4 +22,6 @@ export const aboutSecondaryImage: ImageSlot = {
   guidance:
     "A more candid, working-context shot — at a desk, at a station, or presenting — to add texture beyond the hero headshot.",
   aspect: "736/1080",
+  width: 736,
+  height: 1080,
 };

@@ -9,9 +9,11 @@ export interface Props {
   aspect: string;
   class?: string;
   priority?: boolean;
+  width?: number;
+  height?: number;
 }
 
-const { src, alt, guidance, aspect, class: className, priority = false } = Astro.props;
+const { src, alt, guidance, aspect, class: className, priority = false, width = 736, height = 1080 } = Astro.props;
 
 // process.cwd() (not import.meta.url) — Vite relocates this component into a
 // build chunk at a different depth during `astro build`, so an import.meta.url
@@ -21,7 +23,7 @@ const hasRealImage = existsSync(publicPath);
 ---
 
 {hasRealImage ? (
-  <img src={src} alt={alt} class={`img-real ${className ?? ""}`} style={`aspect-ratio: ${aspect};`} loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : "auto"} width="736" height="1080" />
+  <img src={src} alt={alt} class={`img-real ${className ?? ""}`} style={`aspect-ratio: ${aspect};`} loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : "auto"} width={width} height={height} />
 ) : import.meta.env.DEV ? (
   <div class={`img-placeholder ${className ?? ""}`} style={`aspect-ratio: ${aspect};`} role="note">
     <p class="img-placeholder__guidance">Image unavailable in this preview</p>

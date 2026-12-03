@@ -3,170 +3,95 @@ import { site } from "../data/site";
 import { heroImage } from "../data/images";
 import { experience } from "../data/experience";
 import { contact } from "../data/contact";
-import { projects, projectStatusState } from "../data/projects";
+import { projects } from "../data/projects";
 import ImagePlaceholder from "./ImagePlaceholder.astro";
-import Blob from "./Blob.astro";
 
 const currentRole = experience[0];
-const flagship = projects.find((p) => p.flagship)!;
+const flagship = projects.find((project) => project.flagship);
 ---
 
-<section id="home" class="hero section section--decorated">
-  <Blob color="teal" size="24rem" top="-8rem" left="-10rem" />
-  <div class="container hero__grid">
-    <div class="hero__copy">
-      <div class="hero__status">
-        <span class="status-dot status-dot--live" aria-hidden="true"></span>
-        <p class="readout">{site.headline}</p>
-      </div>
-      <h1 class="hero__name">{site.name}</h1>
-      <dl class="hero__facts">
-        <div class="hero__fact">
-          <dt class="label">Role</dt>
-          <dd>{currentRole.role}</dd>
+<section id="home" class="hero section">
+  <div class="container">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <h1 class="hero__name">{site.name}</h1>
+        <p class="hero__headline">{site.headline}</p>
+        <p class="hero__lede">{site.positioningStatement}</p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href={site.heroCtaPrimary.href}>{site.heroCtaPrimary.label}</a>
+          <a class="btn btn--secondary" href={site.heroCtaSecondary.href}>{site.heroCtaSecondary.label}</a>
         </div>
-        <div class="hero__fact">
-          <dt class="label">Location</dt>
-          <dd>{contact.location}</dd>
+      </div>
+      <figure class="hero__portrait-wrap">
+        <div class="hero__portrait">
+          <ImagePlaceholder
+            src={heroImage.src}
+            alt={heroImage.alt}
+            guidance={heroImage.guidance}
+            aspect="4/5"
+            width={heroImage.width}
+            height={heroImage.height}
+            priority={true}
+            class="hero__image"
+          />
         </div>
-      </dl>
-      <div class="hero__ctas">
-        <a class="btn btn--primary" href={site.heroCtaPrimary.href}>{site.heroCtaPrimary.label}</a>
-        <a class="btn btn--secondary" href={site.heroCtaSecondary.href}>{site.heroCtaSecondary.label}</a>
-      </div>
+        <figcaption class="hero__caption">Machel Kassah at work</figcaption>
+      </figure>
     </div>
-    <div class="hero__portrait-wrap">
-      <div class="hero__portrait">
-        <ImagePlaceholder
-          src={heroImage.src}
-          alt={heroImage.alt}
-          guidance={heroImage.guidance}
-          aspect={heroImage.aspect}
-          priority={true}
-        />
+    <dl class="hero__ledger" aria-label="Current details">
+      <div><dt class="label">Role</dt><dd>{currentRole.role}</dd></div>
+      <div><dt class="label">Based in</dt><dd>{contact.location}</dd></div>
+      <div>
+        <dt class="label">Building</dt>
+        <dd><span class="status-dot status-dot--progress" aria-hidden="true"></span><a href="/projects">{flagship?.name ?? "Opsella"}</a> — In development</dd>
       </div>
-      <div class="hero__badge hero__badge--top">
-        <span class={`status-dot status-dot--${projectStatusState(flagship.status)}`} aria-hidden="true"></span>
-        <span>{flagship.name} · {flagship.status}</span>
-      </div>
-    </div>
+    </dl>
   </div>
 </section>
 
 <style>
+  .hero { padding-top: clamp(3rem, 6vh, 5.5rem); padding-bottom: 2.5rem; }
   .hero__grid {
     display: grid;
-    grid-template-columns: 0.9fr 1.15fr;
-    gap: var(--space-5);
+    grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.8fr);
     align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
   }
-
-  .hero__status {
-    display: flex;
-    align-items: center;
-    margin-bottom: var(--space-1);
+  .hero__copy { max-width: 53rem; }
+  .hero__name { margin: 0 0 1rem; font-size: clamp(3.5rem, 7.2vw, 6.25rem); letter-spacing: -0.045em; }
+  .hero__headline { margin: 0 0 1.25rem; color: var(--color-ink); font-family: var(--font-display); font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.25; }
+  .hero__lede { max-width: 54ch; margin: 0; color: var(--color-ink-muted); font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.65; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+  .hero__portrait-wrap { position: relative; width: min(100%, 28rem); margin: 0 auto; }
+  .hero__portrait-wrap::after { position: absolute; z-index: -1; content: ""; inset: 0; border: 1px solid var(--color-accent); transform: translate(0.85rem, 0.85rem); }
+  .hero__portrait { overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg-alt); }
+  .hero__portrait :global(.img-real) { height: 100%; object-position: 50% 30%; }
+  .hero__caption { margin-top: 0.8rem; color: var(--color-ink-muted); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .hero__ledger { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(2.5rem, 5vh, 4rem) 0 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+  .hero__ledger > div { min-width: 0; padding: 1rem 1.25rem 1rem 0; }
+  .hero__ledger > div + div { border-left: 1px solid var(--color-border); padding-left: 1.25rem; }
+  .hero__ledger dt { margin-bottom: 0.35rem; }
+  .hero__ledger dd { margin: 0; font-size: 0.92rem; }
+  .hero__ledger a { color: var(--color-ink); }
+  @media (max-width: 900px) {
+    .hero__grid { grid-template-columns: minmax(0, 1.2fr) minmax(12rem, 0.8fr); gap: 2rem; }
+    .hero__name { font-size: clamp(3rem, 7vw, 4.75rem); }
   }
-
-  .hero__name {
-    margin: 0 0 var(--space-4);
-  }
-
-  .hero__facts {
-    display: flex;
-    gap: var(--space-4);
-    margin: 0;
-    padding-top: var(--space-2);
-    border-top: 1px solid var(--color-border);
-  }
-
-  .hero__fact dd {
-    margin: 0.15rem 0 0;
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-  }
-
-  .hero__ctas {
-    display: flex;
-    gap: var(--space-2);
-    margin-top: var(--space-4);
-  }
-
-  .hero__portrait-wrap {
-    position: relative;
-    max-width: 36rem;
-    margin: 0 auto;
-  }
-
-  .hero__portrait-wrap::before {
-    content: "";
-    position: absolute;
-    inset: -3rem;
-    z-index: -1;
-    background: radial-gradient(circle at 32% 22%, var(--color-accent-tint), transparent 70%);
-    border-radius: 50%;
-  }
-
-  /* The glow above is the "oval behind the image" - the image itself is
-     masked into a soft, feathered oval (not a hard-cornered card) so it
-     blends into that glow rather than sitting on top of it with a crisp edge. */
-  .hero__portrait :global(.img-real),
-  .hero__portrait :global(.img-placeholder) {
-    -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 48%, black 55%, transparent 100%);
-    mask-image: radial-gradient(ellipse 62% 58% at 50% 48%, black 55%, transparent 100%);
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
-  }
-
-  .hero__badge {
-    position: absolute;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    padding: 0.55rem 0.9rem;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-    box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.5);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-  }
-
-  .hero__badge--top {
-    top: -0.9rem;
-    left: -1.5rem;
-  }
-
-  .hero__badge--bottom {
-    bottom: -0.9rem;
-    right: -1.5rem;
-  }
-
-  @media (max-width: 800px) {
-    .hero__grid {
-      grid-template-columns: 1fr;
-    }
-    .hero__portrait-wrap {
-      max-width: 12rem;
-      margin: 0 auto var(--space-3);
-      order: 1;
-    }
-    .hero__badge {
-      font-size: 0.6rem;
-      padding: 0.4rem 0.65rem;
-    }
-    .hero__badge--top {
-      left: -0.75rem;
-    }
-    .hero__badge--bottom {
-      right: -0.75rem;
-    }
-    .hero__facts {
-      flex-wrap: wrap;
-      gap: var(--space-3);
-    }
+  @media (max-width: 640px) {
+    .hero { padding-top: 2rem; padding-bottom: 2rem; }
+    .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) 8rem; align-items: start; gap: 0 0.75rem; }
+    .hero__copy { display: contents; }
+    .hero__name { grid-column: 1; align-self: center; margin: 0; font-size: clamp(2.25rem, 10vw, 3rem); line-height: 0.98; }
+    .hero__headline, .hero__lede, .hero__ctas { grid-column: 1 / -1; }
+    .hero__headline { font-size: 1.25rem; margin: 0.9rem 0 0.6rem; }
+    .hero__lede { font-size: 1rem; line-height: 1.55; }
+    .hero__ctas { display: grid; grid-template-columns: 1fr; margin-top: 1.25rem; }
+    .hero__ctas .btn { width: 100%; text-align: center; }
+    .hero__portrait-wrap { grid-column: 2; grid-row: 1; width: 8rem; margin: 0.1rem 0 0; }
+    .hero__portrait-wrap::after { transform: translate(0.35rem, 0.35rem); }
+    .hero__caption { display: none; }
+    .hero__ledger { grid-template-columns: 1fr; margin-top: 1.5rem; }
+    .hero__ledger > div, .hero__ledger > div + div { padding: 0.8rem 0; border-left: 0; }
+    .hero__ledger > div + div { border-top: 1px solid var(--color-border); }
   }
 </style>

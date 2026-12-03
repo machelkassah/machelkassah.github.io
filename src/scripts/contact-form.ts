@@ -25,15 +25,15 @@ export async function submitContactForm(
     });
 
     if (response.ok) {
-      status.textContent = "Thanks — your message has been sent. I'll reply within 1–2 business days.";
+      status.textContent = "Sent. Thanks for reaching out.";
       status.dataset.state = "success";
       form.reset();
     } else {
-      status.textContent = "Something went wrong sending that. Please email machelkassah@gmail.com instead.";
+      status.textContent = "Not sent. Something went wrong. Email machelkassah@gmail.com instead.";
       status.dataset.state = "error";
     }
   } catch {
-    status.textContent = "Something went wrong sending that. Please email machelkassah@gmail.com instead.";
+    status.textContent = "Not sent. Something went wrong. Email machelkassah@gmail.com instead.";
     status.dataset.state = "error";
   }
 }

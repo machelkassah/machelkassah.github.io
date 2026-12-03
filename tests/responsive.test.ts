@@ -6,9 +6,11 @@ const componentsDir = join(process.cwd(), "src/components");
 const gridComponents = [
   "Hero.astro",
   "About.astro",
-  "ProjectsPreview.astro",
+  "WorkPreview.astro",
+  "Experience.astro",
+  "Skills.astro",
   "ProjectsFull.astro",
-  "VenturesPreview.astro",
+  "VenturesFull.astro",
   "LeadershipEducation.astro",
   "Contact.astro",
 ];
@@ -23,6 +25,6 @@ describe("responsive coverage", () => {
 
   it("Header defines the mobile nav collapse breakpoint", () => {
     const content = readFileSync(join(componentsDir, "Header.astro"), "utf-8");
-    expect(content).toMatch(/@media \(max-width: 640px\)/);
+    expect(content).toMatch(/@media \(max-width: 760px\)/);
   });
 });
